@@ -2,6 +2,7 @@
 // Original work (MIT), inspired by offline-rendered diorama techniques described publicly by
 // u/evorjh (sine-sum water, instanced leaf cards). No code from that project is used.
 import * as THREE from "three";
+import { OrbitControls } from "./vendor/OrbitControls.js";
 
 const container = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -211,21 +212,27 @@ mesh(new THREE.CylinderGeometry(0.06, 0.03, 0.5, 8), mat(0x7a6238, 0.6), 0, 0, 0
 mesh(new THREE.SphereGeometry(0.1, 8, 8), mat(0x6b542e, 0.6), 0, 0, 0.3, nymph);
 nymph.position.set(-0.9, 0.3, 0.2); nymph.visible = false; world.add(nymph);
 
-// --- camera orbit (drag to spin the diorama, gentle auto-spin when idle) ---
-let yaw = 0.6, targetYaw = 0.6, pitch = 0.42, auto = true;
-function placeCamera() {
-  const r = fitCamera();
-  camera.position.set(Math.sin(yaw) * r * Math.cos(pitch), 3.2 + Math.sin(pitch) * r * 0.55, Math.cos(yaw) * r * Math.cos(pitch));
-  camera.lookAt(0, camera.aspect < 0.8 ? -0.9 : 0.4, 0);
+// --- camera: full orbit controls (drag to spin, scroll/pinch to zoom, two-finger drag to pan) ---
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.4, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 3.5; controls.maxDistance = 45;
+controls.maxPolarAngle = 1.45;               // don't dive under the base
+controls.autoRotate = true; controls.autoRotateSpeed = 0.55;
+controls.addEventListener('start', () => { controls.autoRotate = false; });
+{ // initial framing: fitted start distance for this screen, then hands off
+  const yaw0 = 0.6, pitch0 = 0.42, r0 = fitCamera();
+  camera.position.set(Math.sin(yaw0) * r0 * Math.cos(pitch0), 3.2 + Math.sin(pitch0) * r0 * 0.55, Math.cos(yaw0) * r0 * Math.cos(pitch0));
+  controls.update();
 }
-let px = 0, dragging = false, moved = 0;
-renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; moved = 0; auto = false; });
+// tap-to-pick: a press that barely moves counts as a tap, not an orbit
+let px = 0, py = 0, dragging = false, moved = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; moved = 0; });
 addEventListener('pointermove', (e) => {
   if (!dragging) return;
-  const dx = e.clientX - px; px = e.clientX; moved += Math.abs(dx);
-  targetYaw -= dx * 0.006;
+  moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py); px = e.clientX; py = e.clientY;
 });
-addEventListener('pointerup', (e) => { dragging = false; if (moved < 6) pick(e); });
+addEventListener('pointerup', (e) => { dragging = false; if (moved < 8) pick(e); });
 
 // --- picking + life-cycle data (MOE P3: 3-stage and 4-stage life cycles) ---
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), labelEl = document.getElementById('label');
@@ -337,9 +344,7 @@ function tick() {
   requestAnimationFrame(tick);
   const t = clock.getElapsedTime();
   waterUniforms.uTime.value = t;
-  if (auto) targetYaw += 0.0016;
-  yaw += (targetYaw - yaw) * 0.08;
-  placeCamera();
+  controls.update();
   // idle life: fish swims a loop under the water, dragonfly hovers, frog breathes
   fish.position.set(-1.4 + Math.cos(t * 0.5) * 2.1, 0.28, 0.6 + Math.sin(t * 0.5) * 2.1);
   fish.rotation.y = -t * 0.5 + Math.PI;
@@ -353,8 +358,8 @@ function tick() {
   frog.scale.y = 1 + Math.sin(t * 3) * 0.02;
   renderer.render(scene, camera);
 }
-placeCamera(); tick();
-window.__demo = { openSheet };
+tick();
+window.__demo = { openSheet, controls, camera };
 
 addEventListener('resize', () => {
   fitCamera();

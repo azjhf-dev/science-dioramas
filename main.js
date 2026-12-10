@@ -17,6 +17,18 @@ scene.fog = new THREE.Fog(0xbfe3f0, 18, 42);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
 
+// frame the whole diorama for any screen: widen the lens on portrait phones and
+// dolly out until the wooden base fits the narrower of the two view axes
+function fitCamera() {
+  const aspect = innerWidth / innerHeight;
+  camera.aspect = aspect;
+  camera.fov = aspect < 0.8 ? 58 : 42;
+  camera.updateProjectionMatrix();
+  const v = camera.fov * Math.PI / 180;
+  const h = 2 * Math.atan(Math.tan(v / 2) * aspect);
+  return Math.max(13.5, Math.min(34, 8.8 / Math.tan(Math.min(v, h) / 2)));
+}
+
 // --- lights (one "sun" with soft shadows; a cheap stand-in for the 128-sample averaging) ---
 const sun = new THREE.DirectionalLight(0xfff5e0, 2.2);
 sun.position.set(6, 10, 4);
@@ -202,7 +214,7 @@ nymph.position.set(-0.9, 0.3, 0.2); nymph.visible = false; world.add(nymph);
 // --- camera orbit (drag to spin the diorama, gentle auto-spin when idle) ---
 let yaw = 0.6, targetYaw = 0.6, pitch = 0.42, auto = true;
 function placeCamera() {
-  const r = 13.5;
+  const r = fitCamera();
   camera.position.set(Math.sin(yaw) * r * Math.cos(pitch), 3.2 + Math.sin(pitch) * r * 0.55, Math.cos(yaw) * r * Math.cos(pitch));
   camera.lookAt(0, 0.4, 0);
 }
@@ -344,6 +356,6 @@ function tick() {
 placeCamera(); tick();
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  fitCamera();
   renderer.setSize(innerWidth, innerHeight);
 });

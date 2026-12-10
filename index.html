@@ -11,6 +11,8 @@
   #scene { position: fixed; inset: 0; touch-action: none; }
   header { position: fixed; top: 0; left: 0; right: 0; padding: 10px 14px; display: flex; align-items: baseline; gap: 10px; pointer-events: none; z-index: 5; }
   header h1 { font-size: 17px; margin: 0; color: var(--ink); background: rgba(255,253,245,.88); padding: 6px 12px; border-radius: 12px; }
+  header nav { pointer-events:auto; }
+  header nav a { font-size:12px; color:#3a7d44; background:rgba(255,255,255,.85); padding:5px 10px; border-radius:10px; text-decoration:none; font-weight:600; }
   header .hint { font-size: 12px; color: #356; background: rgba(255,255,255,.75); padding: 5px 10px; border-radius: 10px; }
   #label { position: fixed; padding: 4px 10px; background: rgba(35,64,31,.85); color: #fff; font-size: 12px; border-radius: 8px; pointer-events: none; transform: translate(-50%, -140%); display: none; z-index: 4; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-radius: 18px 18px 0 0; box-shadow: 0 -6px 30px rgba(0,0,0,.25); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .28s ease; z-index: 10; max-height: 62vh; overflow-y: auto; }
@@ -37,6 +39,7 @@
 <header>
   <h1>🐸 Pond Life Cycles</h1>
   <span class="hint">Tap a creature or plant!</span>
+  <nav><a href="/water-cycle.html">💧 The Water Cycle</a></nav>
 </header>
 <div id="label"></div>
 <div id="sheet">

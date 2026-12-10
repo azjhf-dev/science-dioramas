@@ -22,11 +22,11 @@ const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 10
 function fitCamera() {
   const aspect = innerWidth / innerHeight;
   camera.aspect = aspect;
-  camera.fov = aspect < 0.8 ? 58 : 42;
+  camera.fov = aspect < 0.8 ? 62 : 42;
   camera.updateProjectionMatrix();
   const v = camera.fov * Math.PI / 180;
   const h = 2 * Math.atan(Math.tan(v / 2) * aspect);
-  return Math.max(13.5, Math.min(34, 8.8 / Math.tan(Math.min(v, h) / 2)));
+  return Math.max(13.5, Math.min(30, 7.8 / Math.tan(Math.min(v, h) / 2)));
 }
 
 // --- lights (one "sun" with soft shadows; a cheap stand-in for the 128-sample averaging) ---
@@ -216,7 +216,7 @@ let yaw = 0.6, targetYaw = 0.6, pitch = 0.42, auto = true;
 function placeCamera() {
   const r = fitCamera();
   camera.position.set(Math.sin(yaw) * r * Math.cos(pitch), 3.2 + Math.sin(pitch) * r * 0.55, Math.cos(yaw) * r * Math.cos(pitch));
-  camera.lookAt(0, 0.4, 0);
+  camera.lookAt(0, camera.aspect < 0.8 ? -0.9 : 0.4, 0);
 }
 let px = 0, dragging = false, moved = 0;
 renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; moved = 0; auto = false; });
@@ -354,6 +354,7 @@ function tick() {
   renderer.render(scene, camera);
 }
 placeCamera(); tick();
+window.__demo = { openSheet };
 
 addEventListener('resize', () => {
   fitCamera();

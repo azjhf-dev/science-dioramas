@@ -312,7 +312,7 @@ const screenG = new THREE.Group(); screenG.position.set(0, 0.25, SCREEN_Z); scre
   mesh(new THREE.BoxGeometry(3.2, 0.12, 0.35), stickMat, 0, 0.06, 0, screenG);     // base rail
 }
 const screenShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.35, CUT_H),
-  new THREE.MeshBasicMaterial({ map: shadowTexNight, transparent: true, opacity: 0.85, depthWrite: false }));
+  new THREE.MeshBasicMaterial({ map: shadowTexNight, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }));
 screenShadow.renderOrder = 2; screenShadow.visible = false;
 screenG.add(screenShadow);
 
@@ -349,7 +349,7 @@ const state = {
   material: 'opaque',   // 'opaque' | 'translucent' | 'transparent'
   animSun: false,
 };
-const SHADOW_OPACITY = { opaque: 1, translucent: 0.38, transparent: 0.05 };
+const SHADOW_OPACITY = { opaque: 1, translucent: 0.38, transparent: 0 };
 
 const lerp = (a, b, k) => a + (b - a) * k;
 const cMorning = { top: new THREE.Color(0x6f9fd8), mid: new THREE.Color(0xc3dcea), bot: new THREE.Color(0xffd9a0) };

@@ -11,8 +11,12 @@ closed source.
 - `index.html` — Pond Life Cycles (P3 "Cycles: plants and animals"): tap the frog, dragonfly,
   plant or fish to step through its life cycle; "Watch it grow" auto-plays the stages.
   Live: https://ash-science-dioramas.surge.sh
-- Water cycle (P5 "Cycles: water") — planned
-- Light and shadows (P3 "Energy: light") — planned
+- `water-cycle.html` — The Water Cycle (P5 "Cycles: water"): tap the sun, sea, cloud or rain to step
+  through evaporation, condensation, precipitation and collection.
+  Live: https://ash-science-dioramas.surge.sh/water-cycle.html
+- `light-shadows.html` — Light and Shadows (P3 "Energy: light"): move the sun through the day,
+  sweep a torch at night, and swap the object between opaque, translucent and transparent to see
+  how shadows form and change. Live: https://ash-science-dioramas.surge.sh/light-shadows.html
 
 ## Stack
 Vanilla ES modules + vendored three.js 0.187.0 (`vendor/`, MIT, licence included). No build

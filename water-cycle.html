@@ -12,7 +12,7 @@
   header { position:fixed; top:0; left:0; right:0; padding:10px 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; pointer-events:none; z-index:5; }
   header h1 { font-size:16px; margin:0; color:var(--ink); background:rgba(253,252,255,.9); padding:6px 12px; border-radius:12px; }
   header .hint { font-size:12px; color:#356; background:rgba(255,255,255,.78); padding:5px 10px; border-radius:10px; }
-  header nav { pointer-events:auto; }
+  header nav { pointer-events:auto; display:flex; gap:6px; }
   header nav a { font-size:12px; color:var(--accent); background:rgba(255,255,255,.85); padding:5px 10px; border-radius:10px; text-decoration:none; font-weight:600; }
   #sheet { position:fixed; left:0; right:0; bottom:0; background:var(--panel); border-radius:18px 18px 0 0; box-shadow:0 -6px 30px rgba(0,0,0,.25);
     padding:14px 16px calc(14px + env(safe-area-inset-bottom)); transform:translateY(115%); transition:transform .28s ease; z-index:10; max-height:62vh; overflow-y:auto; }
@@ -40,7 +40,7 @@
 <header>
   <h1>💧 The Water Cycle</h1>
   <span class="hint">Tap the sun, sea, cloud or rain!</span>
-  <nav><a href="/">🐸 Pond Life Cycles</a></nav>
+  <nav><a href="/">🐸 Pond Life Cycles</a><a href="/light-shadows.html">🔦 Light</a></nav>
 </header>
 <div id="sheet">
   <div class="grab"></div>

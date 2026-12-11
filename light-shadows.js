@@ -604,8 +604,11 @@ $('animBtn').onclick = () => {
 const clock = new THREE.Clock();
 function tick() {
   requestAnimationFrame(tick);
-  const t = clock.getElapsedTime();
+  // getElapsedTime() internally calls getDelta(), so calling getDelta() right
+  // after it returns ~0 and the day/night ease (and sun sweep) never advances.
+  // Take the delta first, then read the accumulated elapsed time.
   const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
   // ease day/night towards the chosen mode
   const target = state.mode === 'night' ? 1 : 0;
   if (Math.abs(state.nightT - target) > 0.001) {
@@ -644,7 +647,8 @@ updateModeLook();
   if (q.has('angle')) { state.torchAngle = Math.max(0, Math.min(1, parseFloat(q.get('angle')) || 0)); angleSlider.value = state.torchAngle * 100; }
   if (q.has('dist')) { state.torchDist = Math.max(0, Math.min(1, parseFloat(q.get('dist')) || 0)); distSlider.value = state.torchDist * 100; }
   if (q.has('mat')) { const m = q.get('mat'); if (SHADOW_OPACITY[m] != null) setMaterial(m); }
-  controls.autoRotate = false;
+  // hold the camera still only for deep-linked views, not every page load
+  if ([...q.keys()].length > 0) controls.autoRotate = false;
   updateModeLook();
 }
 tick();
